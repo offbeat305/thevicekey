@@ -114,7 +114,7 @@ $("#f").addEventListener("submit", async e=>{ e.preventDefault();
   const btn=$("#next"); btn.disabled=true; btn.textContent="Saving…";
   const lead=Object.assign(collect(),{id:newId(),createdAt:new Date().toISOString(),status:"new",bookingValue:0,commissionReceived:0},SRC);
   try{ await saveLead(lead); $("#okName").textContent=lead.name.split(" ")[0]; $("#okRef").textContent=lead.id;
-    $("#okText").textContent="Your request is with your Miami host. Expect a reply by "+lead.contactMethod.toLowerCase()+" at "+lead.contact+". Quote the reference above if you message us.";
+    $("#okText").textContent="Your request is with The Vice Key team. Expect a reply by "+lead.contactMethod.toLowerCase()+" at "+lead.contact+". Quote the reference above if you message us.";
     $("#okWa").href=waUrl(lead.id); S.step="done"; showStep(); stepFocus(); }
   catch(x){ btn.disabled=false; btn.textContent="Send my request"; setErr("We couldn’t save your request just now. Try again, or send the same details on WhatsApp with the link below."); }
 });
