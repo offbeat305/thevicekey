@@ -38,6 +38,7 @@ section{padding:64px 0}.alt{background:var(--ink2)}.edge{border-top:2px solid;bo
 /* header + menu */
 .hd{position:sticky;top:0;z-index:30;background:rgba(8,6,12,.94);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
 .hd .wrap{display:flex;align-items:center;gap:18px;min-height:64px}
+.logo{display:block;height:40px;width:auto}.menu .logo{height:36px}footer .logo{height:52px}
 .mark{display:inline-flex;align-items:center;gap:9px;font:400 1.32rem/1 var(--display);letter-spacing:.09em;text-transform:uppercase;text-decoration:none;color:var(--bone);white-space:nowrap}.mark b{font-weight:400;color:var(--pink)}.mark svg{color:var(--teal);flex:none}
 .hd nav{display:none;margin-left:auto;gap:22px}.hd nav a{font-weight:600;font-size:.94rem;text-decoration:none;color:var(--mute);padding:10px 0;border-bottom:2px solid transparent}
 .hd nav a:hover{color:var(--bone)}.hd nav a[aria-current="page"]{color:var(--bone);border-image:var(--sun) 1}
