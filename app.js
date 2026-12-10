@@ -96,7 +96,7 @@ const hasClaude=!!(window.claude&&window.claude.use);
 const dbP=hasClaude?window.claude.use("db"):Promise.resolve(null), userP=hasClaude?window.claude.use("user"):Promise.resolve(null);
 const withTimeout=(p,ms)=>Promise.race([p,new Promise((_,r)=>setTimeout(()=>r(new Error("timeout")),ms))]);
 const newId=()=>{ const d=new Date(), p=n=>String(n).padStart(2,"0"), A="ABCDEFGHJKLMNPQRSTUVWXYZ23456789"; let r=""; for(let i=0;i<4;i++) r+=A[Math.floor(Math.random()*A.length)]; return "VK-"+String(d.getFullYear()).slice(2)+p(d.getMonth()+1)+p(d.getDate())+"-"+r; };
-const LEAD_EMAIL = "zeidan@offbeat305.com"; // where inquiries are emailed on the live site
+const LEAD_EMAIL = "thevicekey@gmail.com"; // where inquiries are emailed on the live site
 async function emailLead(lead){ const body={_subject:"New Vice Key request "+lead.id+" ("+lead.name+")",_template:"table",_captcha:"false"};
   const lab={id:"Reference",name:"Name",contactMethod:"Contact by",contact:"Contact",page:"Sent from page",selections:"Selections",services:"Looking for",dates:"When",groupSize:"Group size",budget:"Budget",note:"Notes",source:"Source",campaign:"Campaign",medium:"Medium",referrer:"Referrer",createdAt:"Received"};
   for(const k in lab){ const v=lead[k]; body[lab[k]]=Array.isArray(v)?v.join(", "):(v==null?"":String(v)); }
