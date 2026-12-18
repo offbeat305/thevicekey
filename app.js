@@ -1,6 +1,6 @@
 "use strict";
 /* The Vice Key: shared behaviour for every page. */
-const BUSINESS_PHONE = ""; // the business line, digits with country code, e.g. 13055550123. Empty hides the call and text buttons.
+const BUSINESS_PHONE = "17867890902"; // the business line, digits with country code, e.g. 13055550123. Empty hides the call and text buttons.
 const WHATSAPP_NUMBER = BUSINESS_PHONE;
 const LIVE_HOST = /(^|\.)thevicekey\.com$/i.test(location.hostname); // on the real domain every page loads normally
 const $ = (s, r=document) => r.querySelector(s), $$ = (s, r=document) => [...r.querySelectorAll(s)];
@@ -34,7 +34,7 @@ document.body.insertAdjacentHTML("beforeend", `
 <div class="acts"><button type="button" class="btn" id="okClose">Done</button></div></div>
 <p class="err" id="err" role="alert"></p>
 <div class="acts" id="acts"><button type="button" class="btn ghost" id="back">Back</button><button type="submit" class="btn" id="next">Continue</button></div>
-<p style="text-align:center;margin-top:16px" id="waAlt" hidden>Prefer to talk? <a data-call href="#">Call</a> or <a data-text href="#">text us</a>.</p>
+<p style="text-align:center;margin-top:16px" id="waAlt" hidden>Prefer to talk? <a data-call href="#">Call</a>, <a data-text href="#">text</a> or <a data-wa href="#">WhatsApp us</a>.</p>
 </form></div></div>
 <div id="team"><div class="wrap"><p><a href="index.html">Back to the site</a></p>
 <p class="kicker" style="margin-top:20px">Private · team only</p><h1 style="font-size:2.6rem">Lead tracker</h1><p id="tState" style="color:var(--mute);margin-top:8px" role="status">Loading leads…</p>
@@ -129,7 +129,7 @@ document.addEventListener("keydown",e=>{ if(e.key==="Escape"){ if(bg.classList.c
 /* ---------- clicks ---------- */
 document.addEventListener("click", e=>{
   const o=e.target.closest("[data-open]"); if(o){ e.preventDefault(); openSheet({needs:o.dataset.need?[o.dataset.need]:undefined, context:o.dataset.ctx?[o.dataset.ctx]:[]}); return; }
-  const w=e.target.closest("[data-call],[data-text]"); if(w){ logWaClick(); return; }
+  const w=e.target.closest("[data-call],[data-text],[data-wa]"); if(w){ logWaClick(); return; }
   if(e.target.closest("#menuB")) return openMenu(); if(e.target.closest("#menuX")) return closeMenu();
   const mq=e.target.closest(".mq-b"); if(mq){ const on=mq.parentElement.classList.toggle("paused"); mq.setAttribute("aria-pressed",on); mq.textContent=on?"Play":"Pause"; return; }
   const a=e.target.closest("a[href]"); if(!a||LIVE_HOST) return; const h=a.getAttribute("href");
@@ -168,7 +168,7 @@ function init(root){
       stg.onpointerleave=()=>{ kc.style.removeProperty("--rx"); kc.style.removeProperty("--ry"); kc.style.removeProperty("--sh"); }; } }
 }
 function phoneLinks(root){ if(!BUSINESS_PHONE) return; const n="+"+BUSINESS_PHONE.replace(/\D/g,"");
-  $$("[data-call]",root).forEach(a=>{ a.href="tel:"+n; a.hidden=false; }); $$("[data-text]",root).forEach(a=>{ a.href="sms:"+n; a.hidden=false; }); }
+  $$("[data-call]",root).forEach(a=>{ a.href="tel:"+n; a.hidden=false; }); $$("[data-text]",root).forEach(a=>{ a.href="sms:"+n; a.hidden=false; }); $$("[data-wa]",root).forEach(a=>{ a.href="https://wa.me/"+n.slice(1); a.target="_blank"; a.rel="noopener"; a.hidden=false; }); }
 phoneLinks(document); init(document); marks();
 
 /* ---------- team tracker ---------- */
