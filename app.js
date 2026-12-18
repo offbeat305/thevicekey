@@ -114,7 +114,7 @@ $("#f").addEventListener("submit", async e=>{ e.preventDefault();
     S.step=3; showStep(); stepFocus(); return; }
   const btn=$("#next"); btn.disabled=true; btn.textContent="Saving…";
   const lead=Object.assign(collect(),{id:newId(),createdAt:new Date().toISOString(),status:"new",bookingValue:0,commissionReceived:0},SRC);
-  try{ await saveLead(lead); $("#okName").textContent=lead.name.split(" ")[0]; $("#okRef").textContent=lead.id;
+  try{ await saveLead(lead); try{ window.gtag&&gtag("event","generate_lead",{lead_id:lead.id,page:pageName(),contact_method:lead.method||""}); }catch(_){} $("#okName").textContent=lead.name.split(" ")[0]; $("#okRef").textContent=lead.id;
     $("#okText").textContent="Your request is with The Vice Key team. Expect a reply by "+lead.contactMethod.toLowerCase()+" at "+lead.contact+". Quote the reference above if you message us.";
     S.step="done"; showStep(); stepFocus(); }
   catch(x){ btn.disabled=false; btn.textContent="Send my request"; setErr("We couldn’t save your request just now. Try again in a moment."); }
@@ -193,3 +193,5 @@ async function startTracker(){ if(trackerOn) return; trackerOn=true; const db=aw
   $("#split").onchange=async()=>{ splitPct=Math.max(0,Math.min(100,+$("#split").value||0)); renderLeads(); try{ await db.doc("config/tracker").set({splitPct}); }catch(e){} }; }
 userP.then(async u=>{ canEdit=!!(u&&await u.canEdit()); $$(".teamLink").forEach(a=>a.hidden=!canEdit); route(); }).catch(()=>{});
 route();
+
+document.addEventListener("click",e=>{ const a=e.target.closest("a[href]"); if(!a||!window.gtag) return; const h=a.getAttribute("href"); const t=h.startsWith("tel:")?"call":h.startsWith("sms:")?"text":h.includes("wa.me/")?"whatsapp":h.startsWith("mailto:")?"email":""; if(t) gtag("event","contact_click",{method:t,page:pageName()}); });
